@@ -1,0 +1,34 @@
+name: Publish TEAstream Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create GitHub Release with Download Assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish Release v1.2
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "cstream (TEAstream) ${{ github.ref_name }} — Zero-CPU Multistream Relay Hub"
+          body_path: releases/README.md
+          draft: false
+          prerelease: false
+          files: |
+            releases/TEAstream-Setup-1.2.0.exe
+            releases/TEAstream-1.2.0-Portable.exe
+            releases/TEAstream-1.2.0-macOS-arm64.dmg
+            releases/TEAstream-1.2.0-macOS-arm64.zip
+            releases/TEAstream-1.2.0-portable-source.zip
+            releases/TEAstream-1.2.0-source-code.zip
+            releases/TEAstream-1.2.0-source-code.tar.gz

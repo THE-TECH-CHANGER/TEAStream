@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cstream (TEAstream) — Zero-CPU 3D Multistream Relay Hub</title>
+  <meta name="description" content="Broadcast from one 8 Mbps OBS stream to YouTube, Kick, Twitch, Loco, Rooter, Nimo TV, Steam TV, Rumble, X Live, and Custom RTMP with zero local GPU lag.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Fixed 3D WebGL Canvas (Three.js) -->
+  <canvas id="webgl-canvas"></canvas>
+  <div class="ambient-vignette"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <div class="nav-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+            <path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"></path>
+            <line x1="6" y1="2" x2="6" y2="4"></line>
+            <line x1="10" y1="2" x2="10" y2="4"></line>
+            <line x1="14" y1="2" x2="14" y2="4"></line>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">cstream <span class="brand-accent">/ TEAstream</span></span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#architecture">3D Pipeline</a>
+        <a href="#platforms">9+ Platforms</a>
+        <a href="#security">Security</a>
+        <a href="#downloads">Releases v1.2</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/THE-TECH-CHANGER/TEAStream" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          GitHub ↗
+        </a>
+        <a href="#downloads" class="btn-primary">Download v1.2</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Smooth Scroll Content (Lenis + GSAP ScrollTrigger) -->
+  <main id="smooth-content">
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="section hero-section" data-scene-phase="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pill reveal-hero">
+            <span class="pulse-dot"></span>
+            <span>OPEN SOURCE • v1.2 RELEASE • ZERO-CPU PASSTHROUGH</span>
+          </div>
+          <h1 class="hero-title reveal-hero">
+            One Upload.<br>
+            <span class="gradient-text">Broadcast Everywhere.</span><br>
+            Zero Gaming Lag.
+          </h1>
+          <p class="hero-subtitle reveal-hero">
+            <strong>cstream (TEAstream)</strong> turns any spare PC, MacBook, or $3 cloud VPS into your personal multistream relay hub. Upload a single 8 Mbps OBS feed and fan out simultaneously to <strong>9+ platforms</strong> at full 1080p60 with 0% extra GPU encoding load.
+          </p>
+
+          <div class="hero-cta reveal-hero">
+            <a href="#downloads" class="btn-primary btn-lg">
+              <span>Download TEAstream v1.2</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </a>
+            <a href="#architecture" class="btn-outline btn-lg">Explore Architecture</a>
+          </div>
+
+          <div class="hero-metrics reveal-hero">
+            <div class="metric-card">
+              <span class="metric-val">0%</span>
+              <span class="metric-label">Extra Gaming GPU</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">&lt;2%</span>
+              <span class="metric-label">Relay CPU Usage</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">9+</span>
+              <span class="metric-label">RTMP / RTMPS Targets</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">$0</span>
+              <span class="metric-label">Monthly SaaS Fee</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-hud-spacer">
+          <div class="hud-floating-card reveal-hero">
+            <div class="hud-header">
+              <span class="hud-badge">LIVE BITSTREAM TOPOLOGY</span>
+              <span class="mono">TLS 1.3 / FLV COPY</span>
+            </div>
+            <div class="hud-stream-row">
+              <span>OBS Studio Ingest</span>
+              <span class="mono cyan">8,000 kbps • 60 fps</span>
+            </div>
+            <div class="hud-divider"></div>
+            <div class="hud-targets">
+              <span class="dot-tag" style="--c:#FF0000">YouTube</span>
+              <span class="dot-tag" style="--c:#53FC18">Kick</span>
+              <span class="dot-tag" style="--c:#9146FF">Twitch</span>
+              <span class="dot-tag" style="--c:#00F59B">Loco</span>
+              <span class="dot-tag" style="--c:#FF6B00">Rooter</span>
+              <span class="dot-tag" style="--c:#8A2BE2">Nimo TV</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue">
+        <span>Scroll to inspect the 3D relay engine</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE PROBLEM VS TEASTREAM -->
+    <section id="features" class="section" data-scene-phase="compare">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="eyebrow">WHY CSTREAM / TEASTREAM</span>
+          <h2>Stop Choosing Between Frame Drops and $99/mo Cloud Fees</h2>
+          <p>Traditional multi-streaming either crushes your gaming PC's encoder or locks 1080p60 behind expensive cloud subscriptions.</p>
+        </div>
+
+        <div class="comparison-grid">
+          <div class="glass-card compare-card bad gs-stagger">
+            <div class="card-tag danger">OLD WAY #1 — OBS MULTI-RTMP</div>
+            <h3>Local Upload Bottleneck</h3>
+            <ul>
+              <li>Uploads 6x separate 8 Mbps feeds (48 Mbps sustained upload)</li>
+              <li>Home Wi-Fi bufferbloat & severe in-game ping spikes</li>
+              <li>Multiple NVENC sessions cause frame drops & thermal throttling</li>
+            </ul>
+          </div>
+
+          <div class="glass-card compare-card bad gs-stagger">
+            <div class="card-tag warn">OLD WAY #2 — CLOUD SAAS</div>
+            <h3>Expensive Subscriptions</h3>
+            <ul>
+              <li>$40–$100/month recurring paywalls for 1080p60 multistreaming</li>
+              <li>Platform slot limits, forced branding, and ingest caps</li>
+              <li>Zero control over custom regional RTMPS endpoints</li>
+            </ul>
+          </div>
+
+          <div class="glass-card compare-card hero-highlight gs-stagger">
+            <div class="card-tag success">THE CSTREAM / TEASTREAM WAY</div>
+            <h3>Zero-CPU Bitstream Passthrough</h3>
+            <ul>
+              <li>Gaming PC encodes & uploads <strong>only ONE 8 Mbps stream</strong></li>
+              <li><code>-c:v copy -c:a copy</code> clones raw FLV packets without re-encoding</li>
+              <li>Runs on Windows, macOS, Linux, Docker, or a $3 VPS — 100% free MIT open source</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 3D ARCHITECTURE & PIPELINE -->
+    <section id="architecture" class="section" data-scene-phase="pipeline">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="eyebrow">ZERO-LAG ENGINE</span>
+          <h2>Under the Hood of the Relay Pipeline</h2>
+          <p>Every stage is tuned for sub-second RTMP/RTMPS fan-out, real-time WebSocket telemetry, and automated crash recovery.</p>
+        </div>
+
+        <div class="pipeline-steps">
+          <div class="glass-card step-card gs-step">
+            <div class="step-num">01</div>
+            <h3>Single NVENC Ingest</h3>
+            <p>OBS Studio pushes one high-bitrate 1080p60 H.264/AAC stream to <code>rtmp://HUB-IP:1935/live</code> validated with timing-safe Master Key verification.</p>
+          </div>
+          <div class="glass-card step-card gs-step">
+            <div class="step-num">02</div>
+            <h3>NodeMediaServer Hub</h3>
+            <p>Captures the local RTMP stream, mirrors a zero-lag <strong>HTTP-FLV live monitor</strong> on port <code>8000</code>, and triggers automatic relay fan-out.</p>
+          </div>
+          <div class="glass-card step-card gs-step">
+            <div class="step-num">03</div>
+            <h3>FFmpeg Packet Cloner</h3>
+            <p>Spawns isolated passthrough workers per platform (<code>-fflags +nobuffer+genpts</code>) with OpenSSL/TLS 1.3 handling for AWS IVS & Rooter RTMPS.</p>
+          </div>
+          <div class="glass-card step-card gs-step">
+            <div class="step-num">04</div>
+            <h3>8s Smart Backoff & Hot-Reload</h3>
+            <p>Edit RTMP URLs or toggle platforms mid-stream without restarting OBS. AWS IVS drops auto-recover after an 8-second socket cooldown.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 9+ PLATFORMS & FEATURE MATRIX -->
+    <section id="platforms" class="section" data-scene-phase="platforms">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="eyebrow">SUPPORTED DESTINATIONS</span>
+          <h2>9 Preconfigured Services + Unlimited Custom RTMP</h2>
+          <p>Every card lets you customize its RTMP Server URL, paste a private Stream Key, reset to official defaults, or add custom CDNs on the fly.</p>
+        </div>
+
+        <div class="platforms-grid">
+          <div class="platform-pill gs-platform" style="--accent:#FF0000">
+            <span class="p-dot"></span>
+            <div><strong>YouTube Live</strong><span class="mono">rtmp://a.rtmp.youtube.com/live2</span></div>
+          </div>
+          <div class="platform-pill gs-platform" style="--accent:#53FC18">
+            <span class="p-dot"></span>
+            <div><strong>Kick (AWS IVS)</strong><span class="mono">rtmps://...live-video.net:443/app</span></div>
+          </div>
+          <div class="platform-pill gs-platform" style="--accent:#9146FF">
+            <span class="p-dot"></span>
+            <div><strong>Twitch</strong><span class="mono">rtmp://live.twitch.tv/app</span></div>
+          </div>
+          <div class="platform-pill gs-platform" style="--accent:#00F59B">
+            <span class="p-dot"></span>
+            <div><strong>Loco (AWS IVS)</strong><span class="mono">rtmps://...live-video.net:443/app</span></div>
+          </div>
+          <div class="platform-pill gs-platform" style="--accent:#FF6B00">
+            <span class="p-dot"></span>
+            <div><strong>Rooter</strong><span class="mono">rtmps://rtmp-mumbai-in.rooter.io:443/show</span></div>
+          </div>
+          <div class="platform-pill gs-platform" style="--accent:#8A2BE2">
+            <span class="p-dot"></span>
+            <div><strong>Nimo TV</strong><span class="mono">rtmp://alpush.rtmp.nimo.tv/live</span></div>
+          </div>
+          <div class="platform-pill gs-platform" style="--accent:#85C742">
+            <span class="p-dot"></span>
+            <div><strong>Rumble</strong><span class="mono">rtmp://rtmp.rumble.com/live</span></div>
+          </div>
+          <div class="platform-pill gs-platform" style="--accent:#1A9FFF">
+            <span class="p-dot"></span>
+            <div><strong>Steam TV</strong><span class="mono">rtmp://broadcast.steamcontent.com/broadcast</span></div>
+          </div>
+          <div class="platform-pill gs-platform" style="--accent:#E7E9EA">
+            <span class="p-dot"></span>
+            <div><strong>X (Twitter) Live</strong><span class="mono">rtmp://va.pscp.tv:80/x</span></div>
+          </div>
+          <div class="platform-pill custom gs-platform" style="--accent:#00FFCC">
+            <span class="p-dot"></span>
+            <div><strong>+ Unlimited Custom RTMP</strong><span class="mono">Trovo • Facebook Live • Private CDNs</span></div>
+          </div>
+        </div>
+
+        <div class="feature-highlights-grid">
+          <div class="glass-card mini-feature gs-reveal">
+            <h4>macOS Sleep & Wi-Fi Lock</h4>
+            <p>Automatically runs native <code>caffeinate -dimsu</code> power assertions while active and releases them immediately on Stop.</p>
+          </div>
+          <div class="glass-card mini-feature gs-reveal">
+            <h4>1-Click & Auto Shutdown</h4>
+            <p>Enable <strong>Auto-Stop on OBS End</strong>, click <strong>Stop Hub</strong> in the dashboard, or close the app to terminate all workers cleanly.</p>
+          </div>
+          <div class="glass-card mini-feature gs-reveal">
+            <h4>Flutter Mobile Companion</h4>
+            <p>Toggle streams, rotate keys, and inspect real-time FPS & bitrate from your phone or tablet while gaming full-screen.</p>
+          </div>
+          <div class="glass-card mini-feature gs-reveal">
+            <h4>Universal FFmpeg Discovery</h4>
+            <p>Auto-discovers FFmpeg across Homebrew, Winget, Chocolatey, Scoop, Linux system paths, and bundled directories.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SECURITY HARDENING -->
+    <section id="security" class="section" data-scene-phase="security">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="eyebrow">HARDENED IN v1.2</span>
+          <h2>Built for Safe Local & Cloud Self-Hosting</h2>
+          <p>Your stream keys never leave your hardware. v1.2 includes comprehensive protections against remote & browser-based attacks.</p>
+        </div>
+
+        <div class="security-grid">
+          <div class="glass-card sec-card gs-stagger">
+            <span class="sec-icon">🔐</span>
+            <h4>Bcrypt Dashboard Lock</h4>
+            <p>Optional password lock with <code>bcryptjs</code> hashing and signed <code>HttpOnly; SameSite=Strict</code> session cookies.</p>
+          </div>
+          <div class="glass-card sec-card gs-stagger">
+            <span class="sec-icon">🛡️</span>
+            <h4>CSRF & Origin Firewall</h4>
+            <p>HTTP & WebSocket servers block cross-origin websites from reading keys or mutating relays from third-party browser tabs.</p>
+          </div>
+          <div class="glass-card sec-card gs-stagger">
+            <span class="sec-icon">🚫</span>
+            <h4>SSRF & Flag-Injection Guard</h4>
+            <p>Strict <code>rtmp://</code> / <code>rtmps://</code> validation blocks loopback/metadata SSRF, shell control bytes, and FFmpeg flag injection.</p>
+          </div>
+          <div class="glass-card sec-card gs-stagger">
+            <span class="sec-icon">⏱️</span>
+            <h4>Timing-Safe RTMP Auth</h4>
+            <p>Uses <code>crypto.randomBytes</code> entropy for Master Ingest Keys and constant-time SHA-256 verification on OBS ingest.</p>
+          </div>
+          <div class="glass-card sec-card gs-stagger">
+            <span class="sec-icon">🧹</span>
+            <h4>XSS & Secret Redaction</h4>
+            <p>HTML escaping across UI cards + automatic stream-key redaction in console & WebSocket logs so keys never leak on stream.</p>
+          </div>
+          <div class="glass-card sec-card gs-stagger">
+            <span class="sec-icon">🖥️</span>
+            <h4>Sandboxed Electron Shell</h4>
+            <p><code>contextIsolation</code>, <code>sandbox: true</code>, strict <code>will-navigate</code> bounds, and validated <code>http/https</code> external links.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: DOWNLOADS & RELEASES -->
+    <section id="downloads" class="section downloads-section" data-scene-phase="downloads">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="eyebrow">OFFICIAL RELEASE v1.2</span>
+          <h2>Download cstream (TEAstream)</h2>
+          <p>Choose your native standalone desktop app, portable zip, source code archive, or deploy to Docker in seconds.</p>
+        </div>
+
+        <div class="downloads-grid">
+          <div class="glass-card download-card gs-stagger">
+            <div class="dl-os">🪟 Windows (x64)</div>
+            <h3>Installer & Portable .exe</h3>
+            <p>Native 64-bit Intel/AMD desktop app with system tray and automatic background server.</p>
+            <div class="dl-links">
+              <a href="https://github.com/THE-TECH-CHANGER/TEAStream/raw/v1.2/releases/TEAstream-Setup-1.2.0.exe" class="btn-primary btn-sm">Setup Installer (79 MB)</a>
+              <a href="https://github.com/THE-TECH-CHANGER/TEAStream/raw/v1.2/releases/TEAstream-1.2.0-Portable.exe" class="btn-outline btn-sm">Portable .exe (79 MB)</a>
+            </div>
+          </div>
+
+          <div class="glass-card download-card gs-stagger">
+            <div class="dl-os">🍎 macOS (Apple Silicon)</div>
+            <h3>DMG & Portable .app Zip</h3>
+            <p>Built for M1/M2/M3/M4 Macs with automatic <code>caffeinate</code> Wi-Fi & system sleep lock.</p>
+            <div class="dl-links">
+              <a href="https://github.com/THE-TECH-CHANGER/TEAStream/raw/v1.2/releases/TEAstream-1.2.0-macOS-arm64.dmg" class="btn-primary btn-sm">Download .dmg (95 MB)</a>
+              <a href="https://github.com/THE-TECH-CHANGER/TEAStream/raw/v1.2/releases/TEAstream-1.2.0-macOS-arm64.zip" class="btn-outline btn-sm">Portable .zip (92 MB)</a>
+            </div>
+          </div>
+
+          <div class="glass-card download-card gs-stagger">
+            <div class="dl-os">🐧 Linux / Source / Mobile</div>
+            <h3>Universal Source & Docker</h3>
+            <p>Includes <code>start-teastream.sh</code>, Docker Compose, and the Flutter Companion source.</p>
+            <div class="dl-links">
+              <a href="https://github.com/THE-TECH-CHANGER/TEAStream/raw/v1.2/releases/TEAstream-1.2.0-source-code.zip" class="btn-primary btn-sm">Source .zip</a>
+              <a href="https://github.com/THE-TECH-CHANGER/TEAStream/raw/v1.2/releases/TEAstream-1.2.0-source-code.tar.gz" class="btn-outline btn-sm">Source .tar.gz</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card cli-box gs-reveal">
+          <div class="cli-header">
+            <span>Quick Cloud / Docker Deployment</span>
+            <a href="https://github.com/THE-TECH-CHANGER/TEAStream/releases/tag/v1.2" target="_blank" rel="noopener noreferrer" class="cyan">Open GitHub Releases Page ↗</a>
+          </div>
+          <pre><code>git clone https://github.com/THE-TECH-CHANGER/TEAStream.git cstream
+cd cstream && docker compose up -d</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>cstream / TEAstream v1.2</strong> — MIT Licensed Open Source Multistream Hub.
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/THE-TECH-CHANGER/TEAStream" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/THE-TECH-CHANGER/TEAStream/releases/tag/v1.2" target="_blank" rel="noopener noreferrer">Releases (v1.2)</a>
+        <a href="https://github.com/THE-TECH-CHANGER/TEAStream/tree/main/releases" target="_blank" rel="noopener noreferrer">Direct Binaries</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries: Three.js, GSAP + ScrollTrigger, Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
